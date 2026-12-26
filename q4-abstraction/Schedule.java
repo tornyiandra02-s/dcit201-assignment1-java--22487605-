@@ -1,5 +1,5 @@
 //Sandra Tornyi   22487605    Question 4
-public interface Schedulable {
+interface Schedule {
     String schedule(String dateTime);
 }
 

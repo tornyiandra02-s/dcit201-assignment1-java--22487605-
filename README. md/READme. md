@@ -1,0 +1,113 @@
+# dcit201-assignment1-java--22487605-
+Name: YOUR FULL NAME
+Student ID:22487605
+Repository: https://github.com/tornyiandra02-s/dcit201-assignment1-java--22487605-.git
+dcit201-assignment1-java-<22487605>
+
+// How to Run
+
+```bash
+cd q1-encapsulation && javac *.java && java WalletTest
+cd ../q2-inheritance && javac *.java && java VehicleTest
+cd ../q3-polymorphism && javac *.java && java PayrollTest
+cd ../q4-abstraction && javac *.java && java NotificationTest
+
+// OUTPUTS
+Q1 Output(WalletTest)
+
+Valid deposit (6000): true
+Invalid deposit (-50): false
+Invalid deposit (0): false
+Withdraw wrong PIN: false
+Withdraw valid (1500): true
+Transfer to Kwame (1000): true
+Transfer to null: false
+Transfer to self: false
+Withdraw > balance (99999): false
+Withdraw > daily limit (4000): false
+Change PIN (wrong old): false
+Change PIN (invalid new): false
+Change PIN (valid): true
+Caught invalid phone: Phone number must be 10 digits starting with 0.
+Caught invalid PIN: PIN must be exactly 4 digits.
+--- Final Wallets ---
+Ama Mensah (024****567): GHS 3500.00 | Tx: 3
+Kwame Boateng (020****543): GHS 1000.00 | Tx: 1
+
+Q2 Output(VehicleTest)
+Reg: GR-1234-24 | Capacity: 15 | Route: Circle - Madina | 20km Fare: GHS 21.00
+Reg: GW-4411-23 | Capacity: 4 | A/C: Yes | 20km Fare: GHS 48.00
+Reg: GT-8820-25 | Capacity: 45 | Company: STC | 20km Fare: GHS 72.00
+Reg: GE-9001-25 | Capacity: 32 | Company: VIP Jeoun | Wi-Fi: Yes | 20km Fare: GHS 157.50
+
+Q3 Output(PayrollTest)
+[ST-001] Kofi Mensah (Salaried): GHS 4500.00
+   Kofi Mensah is on a fixed amount.
+[ST-002] Akua Owusu (Hourly): GHS 6387.50
+   Akua Owusu worked 175.0 hours.
+[ST-003] Yaw Darko (Commission): GHS 4000.00
+   Yaw Darko sold GHS 25000.00.
+[ST-004] Esi Appiah (Intern): GHS 1200.00
+   Esi Appiah is on a fixed amount.
+Total Payroll: GHS 16087.50
+Bonus (10%) for Akua Owusu: GHS 638.75
+Bonus (15%) for Akua Owusu: GHS 958.13
+
+
+Q4 Output(NotificationTest)
+[SMS] To 0241234567 | "Mid-sem timetable released." | Cost: GHS 0.05
+[SMS] To 0551234567 | "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA..." | Cost: GHS 0.10
+[EMAIL] To student@ug.edu.gh | "Lab registration closes Friday." | Cost: GHS 0.00
+[PUSH] To tok_device_998877 | "New grade posted." | Cost: GHS 0.00
+[EMAIL] Failed to send to 'invalid-email': invalid recipient.
+[PUSH] Failed to send to 'bad_token': invalid recipient.
+Total Cost (valid notifications): GHS 0.15
+--- Scheduling ---
+SMS scheduled for 2026-12-28 08:00 to 0241234567
+SMS scheduled for 2026-12-28 08:00 to 0551234567
+Email scheduled for 2026-12-28 08:00 to student@ug.edu.gh
+
+
+//ANSWERS TO QUESTIONS
+Q1: Encapsulation
+ Why no setBalance() or getPin()? Balance changes must be audited and rule-checked (deposit, withdraw, transfer, DAILY_LIMIT, transactionCount), so arbitrary setters would break invariants. Exposing getPin() would leak credentials outside the wallet.
+
+ If balance were public: External code could set negative balances, bypass daily limits, skip PIN verification, or mutate funds without incrementing transactionCount.
+
+
+
+Q2: Inheritance
+Vehicle
+├── Trotro
+├── Taxi
+└── IntercityBus
+    └── VipBus
+
+//overriding
+    Taxi.java:...: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+    public String getRegistrationNumber() 
+                  ^
+  overridden method is final
+
+
+
+Q3: Polymorphism
+  Compile-time polymorphism (overloading): Payroll.calculateBonus(Employee e) vs Payroll.calculateBonus(Employee e, double percent).
+
+Run-time polymorphism (overriding & dynamic dispatch): Vehicle.calculateFare, Employee.calculatePay, Employee.getRole, Notification.send, and Payroll.describe (instanceof pattern matching).
+
+Why Employee[] prints each subclass's role: toString() calls getRole() and calculatePay() on this, and Java resolves overridden instance methods dynamically based on the actual runtime object, not the declared array type.
+
+
+
+Q4: Abstraction
+NotificationTest.java:...: error: Notification is abstract; cannot be instantiated
+        Notification n = new Notification("a", "b");
+                         ^
+
+   Abstract class vs. interface: Notification is an abstract class because all channels share recipient/message state, constructors, and the final send() template method. Schedulable is an interface because scheduling is an optional capability (SmsNotification and EmailNotification implement it; PushNotification does not), and Java supports multiple interfaces.
+
+
+   AI Usage Statement
+AI tools were used to draft, review, and explain Java OOP code and test cases for this assignment; all code was inspected and verified locally.                      
+
