@@ -1,4 +1,4 @@
-//Sandra Tornyi   22487605    Question 4
+//Sandra Tornyi    22487605    Question 4
 public class SmsNotification {
     private final String recipient;
     private final String message;
