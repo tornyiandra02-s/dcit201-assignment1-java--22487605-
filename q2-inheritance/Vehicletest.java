@@ -1,4 +1,4 @@
-//Sandra Tornyi  22487605   Question 2
+//Sandra Tornyi   22487605   Question 2
 import java.util.Locale;
 
 class VehicleTest {
