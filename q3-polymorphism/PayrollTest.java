@@ -1,4 +1,4 @@
-//Sandra Tornyi   22487605    Question 3
+//Sandra Tornyi    22487605    Question 3
 import java.util.Locale;
 
 public class PayrollTest {
