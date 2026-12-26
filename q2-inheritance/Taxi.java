@@ -1,40 +1,24 @@
 
 // Sandra Tornyi   22487605  Question 2
-abstract class Vehicle {
-    private final String registrationNumber;
-    private final int capacity;
-    protected final double baseFare;
+public class Taxi extends Vehicle {
+    private final boolean airConditioned;
+    private final double baseFare;
 
-    protected Vehicle(String registrationNumber, int capacity, double baseFare) {
-        this.registrationNumber = registrationNumber;
-        this.capacity = capacity;
+    public Taxi(String reg, double baseFare, boolean airConditioned) {
+        super(reg, 4, baseFare);
         this.baseFare = baseFare;
-    }
-
-    public abstract double calculateFare(double km);
-
-    public String getDetails() {
-        return "Registration: " + registrationNumber + " | Capacity: " + capacity
-                + " | Base fare: " + baseFare;
-    }
-}
-
-class Trotro extends Vehicle {
-    private final String route;
-
-    public Trotro(String registrationNumber, int capacity, double baseFare, String route) {
-        super(registrationNumber, capacity, baseFare);
-        this.route = route;
+        this.airConditioned = airConditioned;
     }
 
     @Override
     public double calculateFare(double km) {
-        return baseFare + 0.80 * km;
+        double fare = this.baseFare * km;
+        return airConditioned ? fare * 1.20 : fare;
     }
 
     @Override
     public String getDetails() {
-        return super.getDetails() + " | Route: " + route;
+        return super.getDetails() + " | A/C: " + (airConditioned ? "Yes" : "No");
     }
 }
 
