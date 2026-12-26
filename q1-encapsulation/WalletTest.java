@@ -1,4 +1,4 @@
-//Sandra Tornyi    22487605   Question 1 
+//Sandra Tornyi    22487605    Question 1 
 public class WalletTest {
     public static class MoMoWallet {
         private final String ownerName;

@@ -1,5 +1,5 @@
 
-// Sandra Tornyi   22487605  Question 2
+// Sandra Tornyi   22487605   Question 2
 public class Taxi extends Vehicle {
     private final boolean airConditioned;
     private final double baseFare;
