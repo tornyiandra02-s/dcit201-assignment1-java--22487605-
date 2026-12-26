@@ -1,4 +1,4 @@
-Sanadra Tornyi    22487705   Question 2
+//Sanadra Tornyi    22487605   Question 2
 abstract class Vehicle {
     private final String registrationNumber;
     private final int capacity;
