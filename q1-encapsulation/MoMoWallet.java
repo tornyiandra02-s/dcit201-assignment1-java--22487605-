@@ -1,3 +1,4 @@
+//Sandra Tornyi   22487605  Question 1
 import java.util.Locale;
 
 public class MoMoWallet {
